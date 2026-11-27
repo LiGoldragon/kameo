@@ -13,7 +13,7 @@
 edition = "2024"
 rust-version = "1.88.0"
 name = "kameo"
-version = "0.22.2"
+version = "0.22.2-loom.1"
 build = false
 include = ["/src"]
 autolib = false
