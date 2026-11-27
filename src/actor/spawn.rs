@@ -189,8 +189,8 @@ impl<A: Actor> PreparedActor<A> {
         std::thread::Builder::new()
             .name(A::name().to_string())
             .spawn({
-                let actor_ref = self.actor_ref.clone();
-                move || handle.block_on(CURRENT_ACTOR_ID.scope(actor_ref.id(), self.run(args)))
+                let actor_id = self.actor_ref.id();
+                move || handle.block_on(CURRENT_ACTOR_ID.scope(actor_id, self.run(args)))
             })
             .unwrap()
     }
